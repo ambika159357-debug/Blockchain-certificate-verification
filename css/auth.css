@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Authentication Pages Stylesheet
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--slate-50);
+}
+
+.auth-aside {
+  background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-700) 100%);
+  color: var(--white);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-aside-content {
+  max-width: 440px;
+  margin: auto 0;
+}
+
+.auth-aside h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.auth-aside p {
+  color: var(--slate-300);
+  margin: 0 0 28px;
+}
+
+.auth-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.auth-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--slate-200);
+  font-size: 0.95rem;
+}
+
+.auth-highlights i {
+  color: #60a5fa;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card-header {
+  margin-bottom: 24px;
+}
+
+.auth-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.auth-card-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  color: var(--navy-900);
+}
+
+.auth-card-header p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.9375rem;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--slate-500);
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.auth-footer-links {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--slate-600);
+}
+
+.auth-footer-links a {
+  color: var(--blue-700);
+  font-weight: 600;
+}
+
+.auth-footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Role Switcher Portal (login.html) */
+.portal-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.portal-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  background-color: var(--slate-50);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.portal-option:hover {
+  border-color: var(--blue-500);
+  background-color: var(--blue-50);
+}
+
+.portal-option-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.portal-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--navy-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-option h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  color: var(--navy-900);
+}
+
+.portal-option p {
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--slate-600);
+}

@@ -1,0 +1,80 @@
+TASK: GENERATE COURSE COMPLETION AND HACKATHON PARTICIPATION CERTIFICATES
+
+Update the existing Certificate Management section in my Blockchain-Based Academic Certificate Verification System.
+
+Use the existing 55 student records in MongoDB.
+
+## 1. COURSE COMPLETION CERTIFICATES – ALL 55 STUDENTS
+
+Generate a course completion certificate for every one of the 55 students.
+
+Certificate details:
+
+- Certificate Title: CERTIFICATE OF COURSE COMPLETION
+- Course Name: Object Oriented Programming in Java
+- Learning Platform: Infosys Springboard
+- Department: Computer Science and Engineering
+- Degree: B.Tech Computer Science
+- College: Akshaya Instite of Technology, Tumakuru
+- Academic Year: 2024-26
+
+Each certificate must contain:
+
+- Student Name
+- USN
+- Course Name
+- College Name
+- Certificate ID
+- Completion Date
+- Issuing Authority
+- Signature Area
+
+IMPORTANT:
+These must initially be generated as SAMPLE/DEMO certificates. Do not claim that all students completed the course unless their completion is confirmed by the Admin using actual records.
+
+## 2. HACKATHON PARTICIPATION CERTIFICATES
+
+Create a separate Hackathon Participation Certificate category.
+
+Include these four students in the selected list:
+
+1. AMBIKA D – 1AK24CS008
+2. DHANYASHREE N – 1AK24CS032
+3. AKASH C – 1AK24CS006
+4. AMEER – 1AK24CS009
+
+Additionally, randomly select 6 more students from the remaining student records.
+
+This should produce 10 selected students in total.
+
+Do not select any of the four named students twice.
+
+Certificate details:
+
+- Certificate Title: CERTIFICATE OF PARTICIPATION
+- Event Name: Hackathon
+- College: Akshaya Institute of Technology, Tumakuru
+- Department: Computer Science and Engineering
+- Academic Year: 2024-26
+
+Do not invent an event date or claim actual participation. Generate these as SAMPLE/DEMO certificates until Admin confirms the participation details.
+
+## 3. RANDOM SELECTION
+
+- Randomly select 6 additional students from the remaining 51 students.
+- Save the selected student list in MongoDB.
+- Keep the selection stable after generation so that refreshing the page does not randomly change the list.
+- Display all 10 selected students in Admin Dashboard.
+
+## 4. CERTIFICATE MANAGEMENT
+
+Create two separate tabs:
+
+TAB 1: Java Course Completion
+- Display all 55 students.
+- Generate individual certificates.
+- Support bulk generation.
+- Preview and download PDFs.
+
+TAB 2: Hackathon Participation
+- Display the 10 selected

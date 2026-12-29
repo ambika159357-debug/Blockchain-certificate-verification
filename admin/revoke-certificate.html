@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revoke Certificate | Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../assets/logo/logo.svg" alt="BCVS Logo" />
+          <span>BCVS Admin</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-role">Administration</div>
+      <nav class="sidebar-nav">
+        <a href="./dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i> Dashboard Overview</a>
+        <a href="./add-student.html" class="sidebar-link"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+        <a href="./students.html" class="sidebar-link"><i class="fa-solid fa-users"></i> View Students</a>
+        <a href="./generate-certificate.html" class="sidebar-link"><i class="fa-solid fa-file-circle-plus"></i> Generate Certificate</a>
+        <a href="./generate-certificate.html#register-section" class="sidebar-link"><i class="fa-solid fa-link"></i> Register Certificate</a>
+        <a href="./certificate-records.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i> Certificate Records</a>
+        <a href="./blockchain-history.html" class="sidebar-link"><i class="fa-solid fa-cubes"></i> Blockchain History</a>
+        <a href="./revoke-certificate.html" class="sidebar-link active"><i class="fa-solid fa-ban"></i> Revoke Certificate</a>
+        <a href="./verification-history.html" class="sidebar-link"><i class="fa-solid fa-clock-rotate-left"></i> Verification History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link sidebar-logout" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="topbar-title">Revoke Certificate</h1>
+        </div>
+        <div class="topbar-user">
+          <span class="user-pill"><i class="fa-solid fa-user-shield"></i> <span id="topbar-user-name">Admin</span></span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="page-alert" class="hidden"></div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Submit Certificate Revocation</h2>
+          </div>
+          <div class="panel-body">
+            <div class="alert alert-warning">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>Revoking a certificate updates its status on the blockchain and causes all future verification checks to report <strong>CERTIFICATE REVOKED</strong>.</div>
+            </div>
+
+            <form id="revoke-cert-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="revoke-cert-id">Certificate ID</label>
+                <input type="text" id="revoke-cert-id" name="certificateId" class="form-control mono" placeholder="Enter Certificate ID to revoke" required />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="revoke-reason">Revocation Reason</label>
+                <textarea id="revoke-reason" name="reason" rows="4" class="form-control" placeholder="Provide a clear reason for revoking this certificate..." required></textarea>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="revoke-cert-submit" class="btn btn-danger">
+                  <i class="fa-solid fa-ban"></i> Submit Revocation Request
+                </button>
+              </div>
+            </form>
+
+            <div id="revocation-status-box" class="hidden" style="margin-top:20px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    if (window.Auth.initDashboardShell('admin')) {
+      window.AdminModule.initRevokeCertificate();
+    }
+  </script>
+</body>
+</html>

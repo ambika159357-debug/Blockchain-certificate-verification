@@ -1,0 +1,645 @@
+# TASK: BACKEND DEVELOPMENT
+
+## Project Title
+Blockchain-Based Academic Certificate Verification System
+
+## 1. PROJECT OVERVIEW
+
+Develop a complete, functional backend for the Blockchain-Based Academic Certificate Verification System.
+
+The backend must manage:
+
+- Admin, Student and Verifier authentication.
+- Student information.
+- Academic certificate generation.
+- SHA-256 certificate hashing.
+- Blockchain registration.
+- Off-chain certificate storage.
+- Certificate verification.
+- Certificate revocation.
+- Verification history.
+
+The main objective is to prevent certificate forgery, detect unauthorized modifications and provide reliable certificate verification.
+
+IMPORTANT:
+
+Store only the certificate hash and minimal required metadata on the blockchain.
+
+Never store complete certificates, student personal information or sensitive data directly on a public blockchain.
+
+## 2. TECHNOLOGY STACK
+
+Use the following technologies:
+
+**Backend**
+- Node.js
+- Express.js
+- JavaScript
+
+**Database**
+- MongoDB
+- Mongoose
+
+**Blockchain**
+- Solidity
+- Ethereum-compatible blockchain
+- Ganache (local blockchain)
+- Remix IDE (smart contract development)
+- ethers.js (blockchain interaction)
+- MetaMask for blockchain account management where required.
+
+**Security**
+- SHA-256 hashing using Node.js crypto.
+- JWT authentication.
+- bcrypt password hashing.
+- Role-based authorization.
+- Input validation.
+
+**File Management**
+- Multer for certificate uploads.
+- PDF generation library for academic certificates.
+- Local off-chain file storage for development.
+
+## 3. TASKS AND MODULES
+
+### TASK 1: Backend Server Setup
+
+Create an Express.js server.
+
+Requirements:
+- Configure Express.
+- Connect MongoDB.
+- Configure environment variables.
+- Enable CORS.
+- Configure JSON parsing.
+- Add centralized error handling.
+- Create reusable middleware.
+- Create API route management.
+
+Server port:
+
+`http://localhost:5000`
+
+API base URL:
+
+`http://localhost:5000/api`
+
+### TASK 2: Authentication Module
+
+Implement authentication for three roles:
+
+1. Admin
+2. Student
+3. Verifier
+
+Features:
+- User login.
+- Password hashing using bcrypt.
+- JWT token generation.
+- Token verification.
+- Role-based authorization.
+- Logout/token invalidation strategy.
+- Protected API routes.
+
+Only authorized administrators can generate, register and revoke certificates.
+
+Students can access only their own certificates.
+
+Verifiers can perform certificate verification without accessing unauthorized personal information.
+
+Create an initial admin account through a secure seed script or controlled setup process.
+
+Never hardcode production passwords.
+
+### TASK 3: Student Management Module
+
+Implement APIs for:
+
+- Add student.
+- Get all students (admin only).
+- Get student by ID.
+- Update student details.
+- Delete or deactivate student.
+- Student profile retrieval.
+
+Student information:
+
+- Student Name.
+- USN / Student ID.
+- Department.
+- College Name.
+- Course Name.
+- Academic Year.
+- Email Address.
+
+Prevent duplicate student IDs and email registrations.
+
+### TASK 4: Certificate Generation Module
+
+Implement certificate generation.
+
+Certificate information:
+
+- Student Name.
+- Student ID.
+- Unique Certificate ID.
+- Course / Degree.
+- Department.
+- Institution Name.
+- Academic Year.
+- Issue Date.
+- Grade / CGPA, where applicable.
+
+Requirements:
+
+1. Admin enters student details.
+2. Backend validates student information.
+3. Generate a unique certificate ID.
+4. Generate an academic certificate in PDF format.
+5. Save the PDF off-chain.
+6. Calculate its SHA-256 hash.
+7. Return certificate information to the frontend.
+
+Certificate generation must use real student records.
+
+Do not generate fake academic records.
+
+### TASK 5: SHA-256 Hash Generation
+
+Implement SHA-256 cryptographic hashing.
+
+Requirements:
+
+- Calculate the hash of the exact certificate file bytes.
+- Use Node.js crypto.
+- Generate a 64-character hexadecimal SHA-256 hash.
+- Store the hash securely in the database.
+- Use the same hashing procedure during verification.
+
+Example implementation:
+
+```javascript
+const crypto = require("crypto");
+
+function generateHash(fileBuffer) {
+    return crypto
+        .createHash("sha256")
+        .update(fileBuffer)
+        .digest("hex");
+}
+```
+
+IMPORTANT:
+
+Even a small change in the certificate file must produce a different hash.
+
+Do not calculate the hash from certificate text or metadata when the verification process is based on the original PDF file.
+
+### TASK 6: Solidity Smart Contract Development
+
+Create a Solidity smart contract named:
+
+`CertificateVerification.sol`
+
+The contract must support:
+
+1. Register Certificate.
+2. Retrieve Certificate.
+3. Verify Certificate.
+4. Revoke Certificate.
+5. Check Certificate Status.
+
+Certificate blockchain record should contain:
+
+- Unique Certificate ID.
+- SHA-256 hash.
+- Issuer address.
+- Registration timestamp.
+- Revocation status.
+
+Requirements:
+
+- Only authorized issuer accounts can register certificates.
+- Only authorized accounts can revoke certificates.
+- Prevent duplicate certificate registration.
+- Provide public or controlled verification functionality.
+- Emit blockchain events for registration and revocation.
+- Ensure certificate status cannot be changed without authorization.
+
+Never store student names, email addresses or complete certificate documents on-chain.
+
+Compile and test the smart contract using Remix IDE or an appropriate Solidity development environment.
+
+### TASK 7: Blockchain Integration
+
+Integrate the Solidity smart contract with the Node.js backend using ethers.js.
+
+Requirements:
+
+- Configure blockchain RPC URL.
+- Configure deployed contract address.
+- Configure contract ABI.
+- Connect authorized issuer wallet.
+- Register certificate hashes.
+- Retrieve blockchain records.
+- Verify certificate hashes.
+- Revoke certificates.
+- Retrieve transaction hashes.
+- Handle blockchain transaction failures.
+
+Use Ganache for local development.
+
+Do not simulate successful blockchain transactions.
+
+A certificate must only be marked as blockchain-registered after the actual transaction has been successfully confirmed.
+
+If blockchain connectivity fails, return an appropriate error.
+
+### TASK 8: Certificate Storage Module
+
+Store actual certificate PDFs off-chain.
+
+Requirements:
+
+- Save generated certificate PDFs.
+- Support certificate PDF retrieval.
+- Support secure certificate downloads.
+- Store file references in MongoDB.
+- Restrict unauthorized access.
+- Validate uploaded PDF files.
+- Prevent unsafe file uploads.
+
+Do not store the full PDF document on the blockchain.
+
+### TASK 9: Certificate Verification Module
+
+This is the most important module.
+
+Implement two verification methods.
+
+**Method A: Upload Certificate**
+
+Process:
+
+1. Verifier uploads a PDF.
+2. Backend validates the uploaded file.
+3. Backend calculates SHA-256 hash.
+4. Backend retrieves the certificate record.
+5. Backend retrieves the blockchain record.
+6. Backend compares the uploaded file hash with the blockchain hash.
+7. Backend checks revocation status.
+8. Backend returns the verification result.
+
+**Method B: Certificate ID**
+
+Process:
+
+1. Verifier enters Certificate ID.
+2. Backend retrieves the certificate registration.
+3. Backend checks blockchain registration.
+4. Backend checks revocation status.
+5. Backend returns the result.
+
+Support these four outcomes:
+
+**VALID CERTIFICATE**
+
+- Certificate exists.
+- Hash matches.
+- Blockchain record is confirmed.
+- Certificate is not revoked.
+
+**CERTIFICATE MODIFIED**
+
+- Certificate exists.
+- Uploaded file hash does not match the registered hash.
+
+**CERTIFICATE REVOKED**
+
+- Certificate exists.
+- Blockchain record indicates that it has been revoked.
+
+**CERTIFICATE NOT FOUND**
+
+- No matching registered certificate exists.
+
+If the blockchain cannot be reached, return a separate verification error such as `VERIFICATION_UNAVAILABLE`. Never incorrectly report an unavailable blockchain record as a valid certificate.
+
+### TASK 10: Certificate Revocation
+
+Implement certificate revocation.
+
+Requirements:
+
+- Admin enters certificate ID.
+- Admin provides revocation reason.
+- Backend checks admin authorization.
+- Backend executes the blockchain revocation transaction.
+- Update the off-chain database after successful confirmation.
+- Save revocation timestamp and reason.
+- Prevent revoked certificates from being verified as valid.
+
+Maintain consistency between blockchain and database.
+
+### TASK 11: Verification History
+
+Store verification activities.
+
+Fields:
+
+- Verification ID.
+- Certificate ID, if supplied.
+- Verification timestamp.
+- Verification result.
+- Verifier reference where permitted.
+- Uploaded file hash, where appropriate.
+
+Provide APIs for retrieving verification history.
+
+Avoid storing unnecessary personal information.
+
+### TASK 12: Dashboard Statistics
+
+Implement backend APIs for dashboard statistics.
+
+Admin dashboard:
+- Total students.
+- Total certificates.
+- Registered certificates.
+- Revoked certificates.
+- Total verification requests.
+
+Student dashboard:
+- Student profile.
+- Total certificates.
+- Registered certificates.
+
+Verifier dashboard:
+- Total verification requests.
+- Valid results.
+- Modified results.
+- Revoked results.
+
+All statistics must come from actual database records.
+
+## 4. DATABASE DESIGN
+
+Create the following MongoDB collections.
+
+**Users**
+- _id
+- name
+- email
+- passwordHash
+- role
+- createdAt
+
+**Students**
+- _id
+- studentId
+- name
+- department
+- collegeName
+- course
+- academicYear
+- email
+
+**Certificates**
+- _id
+- certificateId
+- studentId
+- certificateDetails
+- filePath
+- sha256Hash
+- blockchainTransactionHash
+- blockchainRegistered
+- revoked
+- issuedAt
+- revokedAt
+
+**VerificationHistory**
+- _id
+- certificateId
+- verificationResult
+- uploadedFileHash
+- verifierId
+- verifiedAt
+
+Add appropriate indexes and uniqueness constraints.
+
+Never store plain-text passwords.
+
+## 5. API ARCHITECTURE
+
+Create REST APIs.
+
+**Authentication**
+
+```text
+POST /api/auth/login
+POST /api/auth/logout
+GET  /api/auth/profile
+```
+
+**Student Management**
+
+```text
+POST   /api/students
+GET    /api/students
+GET    /api/students/:id
+PUT    /api/students/:id
+DELETE /api/students/:id
+```
+
+**Certificates**
+
+```text
+POST /api/certificates/generate
+GET  /api/certificates
+GET  /api/certificates/:certificateId
+GET  /api/certificates/:certificateId/download
+POST /api/certificates/:certificateId/register
+POST /api/certificates/:certificateId/revoke
+```
+
+**Verification**
+
+```text
+POST /api/verify/upload
+GET  /api/verify/:certificateId
+GET  /api/verify/history
+```
+
+**Dashboard**
+
+```text
+GET /api/dashboard/admin
+GET /api/dashboard/student
+GET /api/dashboard/verifier
+```
+
+Implement correct HTTP status codes, input validation and error responses.
+
+## 6. BACKEND FOLDER ARCHITECTURE
+
+Create this exact structure:
+
+```text
+backend/
+│
+├── server.js
+├── package.json
+├── .env
+├── .env.example
+├── .gitignore
+│
+├── config/
+│   ├── database.js
+│   ├── blockchain.js
+│   └── contractConfig.js
+│
+├── controllers/
+│   ├── authController.js
+│   ├── studentController.js
+│   ├── certificateController.js
+│   ├── verificationController.js
+│   ├── blockchainController.js
+│   └── dashboardController.js
+│
+├── models/
+│   ├── User.js
+│   ├── Student.js
+│   ├── Certificate.js
+│   └── VerificationHistory.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── studentRoutes.js
+│   ├── certificateRoutes.js
+│   ├── verificationRoutes.js
+│   └── dashboardRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── roleMiddleware.js
+│   ├── uploadMiddleware.js
+│   └── errorMiddleware.js
+│
+├── services/
+│   ├── hashService.js
+│   ├── blockchainService.js
+│   ├── certificateService.js
+│   ├── pdfService.js
+│   └── verificationService.js
+│
+├── contracts/
+│   ├── CertificateVerification.sol
+│   └── README.md
+│
+├── utils/
+│   ├── generateCertificateId.js
+│   ├── validators.js
+│   └── responseHandler.js
+│
+├── uploads/
+│   └── certificates/
+│
+├── scripts/
+│   └── seedAdmin.js
+│
+└── tests/
+    ├── auth.test.js
+    ├── certificate.test.js
+    ├── verification.test.js
+    └── blockchain.test.js
+```
+
+## 7. ENVIRONMENT CONFIGURATION
+
+Create `.env.example` containing:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/certificate_verification
+JWT_SECRET=replace_with_secure_secret
+BLOCKCHAIN_RPC_URL=http://127.0.0.1:7545
+CONTRACT_ADDRESS=
+ISSUER_PRIVATE_KEY=
+```
+
+Never commit `.env` or private keys to GitHub.
+
+Never expose the issuer private key to the frontend.
+
+### TASK 13: TESTING
+
+Test all backend modules.
+
+Test cases:
+
+1. Admin login with valid credentials.
+2. Login with invalid credentials.
+3. Student registration.
+4. Certificate generation.
+5. SHA-256 hash generation.
+6. Successful blockchain registration.
+7. Valid certificate verification.
+8. Modified certificate detection.
+9. Revoked certificate detection.
+10. Certificate not found.
+11. Unauthorized certificate registration.
+12. Unauthorized revocation.
+13. Blockchain connection failure.
+14. Student access restrictions.
+
+Use Postman or automated tests.
+
+## 8. FRONTEND INTEGRATION
+
+The separately developed frontend will connect to:
+
+`http://localhost:5000/api`
+
+Ensure:
+- API request and response formats are consistent.
+- JWT authentication is supported.
+- Error messages are understandable.
+- Certificate download APIs return valid PDF files.
+- Upload APIs support multipart/form-data.
+- Dashboard APIs return actual database statistics.
+
+## 9. IMPLEMENTATION RULES
+
+1. Create the entire backend folder structure first.
+2. Implement every file with complete code.
+3. Do not leave empty files.
+4. Do not create fake blockchain transactions.
+5. Do not hardcode verification results.
+6. Use actual MongoDB records.
+7. Use actual SHA-256 hashing.
+8. Use actual smart contract interaction.
+9. Implement proper authentication and authorization.
+10. Handle blockchain and database errors.
+11. Provide clear installation instructions.
+12. Test every API endpoint.
+
+## 10. EXPECTED OUTPUT
+
+A fully functional backend that supports:
+
+- Three-role authentication.
+- Student management.
+- Academic certificate generation.
+- SHA-256 hashing.
+- Solidity smart contract.
+- Ganache blockchain integration.
+- Certificate registration.
+- Certificate verification.
+- Certificate revocation.
+- Off-chain certificate storage.
+- Verification history.
+- Dashboard statistics.
+
+The backend must be ready to integrate with the separately developed frontend.
+
+First create the folder architecture, then implement all files, configure the database and blockchain, and provide step-by-step instructions to run and test the project.

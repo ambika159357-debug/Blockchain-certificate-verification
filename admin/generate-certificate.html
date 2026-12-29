@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate &amp; Register Certificate | Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/certificate.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../assets/logo/logo.svg" alt="BCVS Logo" />
+          <span>BCVS Admin</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-role">Administration</div>
+      <nav class="sidebar-nav">
+        <a href="./dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i> Dashboard Overview</a>
+        <a href="./add-student.html" class="sidebar-link"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+        <a href="./students.html" class="sidebar-link"><i class="fa-solid fa-users"></i> View Students</a>
+        <a href="./generate-certificate.html" class="sidebar-link active"><i class="fa-solid fa-file-circle-plus"></i> Generate Certificate</a>
+        <a href="#register-section" class="sidebar-link"><i class="fa-solid fa-link"></i> Register Certificate</a>
+        <a href="./certificate-records.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i> Certificate Records</a>
+        <a href="./blockchain-history.html" class="sidebar-link"><i class="fa-solid fa-cubes"></i> Blockchain History</a>
+        <a href="./revoke-certificate.html" class="sidebar-link"><i class="fa-solid fa-ban"></i> Revoke Certificate</a>
+        <a href="./verification-history.html" class="sidebar-link"><i class="fa-solid fa-clock-rotate-left"></i> Verification History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link sidebar-logout" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="topbar-title">Generate &amp; Register Certificate</h1>
+        </div>
+        <div class="topbar-user">
+          <span class="user-pill"><i class="fa-solid fa-user-shield"></i> <span id="topbar-user-name">Admin</span></span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="page-alert" class="hidden"></div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Certificate Details</h2>
+          </div>
+          <div class="panel-body">
+            <form id="generate-cert-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="student-select">Select Student (from Database)</label>
+                  <select id="student-select" class="form-control">
+                    <option value="">-- Loading students... --</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cert-type-select">Certificate Type</label>
+                  <select id="cert-type-select" class="form-control">
+                    <option value="academic">Academic Certificate</option>
+                    <option value="java_course">Java Course Completion (Infosys Springboard)</option>
+                    <option value="hackathon">Hackathon Participation</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="studentName">Student Name</label>
+                  <input type="text" id="studentName" name="studentName" class="form-control" placeholder="Student full name" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="studentId">Student ID</label>
+                  <input type="text" id="studentId" name="studentId" class="form-control" placeholder="e.g., 1RV22CS001" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="certificateId">Certificate ID (Optional if assigned by backend)</label>
+                  <input type="text" id="certificateId" name="certificateId" class="form-control mono" placeholder="Auto-generated by backend if left blank" />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="course">Course / Degree</label>
+                  <input type="text" id="course" name="course" class="form-control" placeholder="e.g., B.Tech in Computer Science" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="department">Department</label>
+                  <input type="text" id="department" name="department" class="form-control" placeholder="e.g., Computer Science" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="institutionName">Institution Name</label>
+                  <input type="text" id="institutionName" name="institutionName" class="form-control" placeholder="e.g., State University" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="academicYear">Academic Year</label>
+                  <input type="text" id="academicYear" name="academicYear" class="form-control" placeholder="e.g., 2022 - 2026" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="issueDate">Issue Date</label>
+                  <input type="date" id="issueDate" name="issueDate" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-group" style="grid-column:1 / -1;">
+                  <label class="form-label" for="grade">Grade / CGPA (Optional)</label>
+                  <input type="text" id="grade" name="grade" class="form-control" placeholder="e.g., 9.15 CGPA / First Class with Distinction" />
+                  <span class="field-error"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="generate-cert-submit" class="btn btn-primary">
+                  <i class="fa-solid fa-file-circle-plus"></i> Generate Certificate
+                </button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Certificate Preview</h2>
+            <div id="certificate-preview-actions" class="hidden" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="download-generated-pdf" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-file-pdf"></i> Download as PDF
+              </button>
+              <button type="button" id="register-generated-cert" class="btn btn-success btn-sm">
+                <i class="fa-solid fa-link"></i> REGISTER CERTIFICATE ON BLOCKCHAIN
+              </button>
+            </div>
+          </div>
+          <div class="panel-body" id="certificate-preview-container">
+            <div class="empty-state">
+              <i class="fa-solid fa-award"></i>
+              <p>Submit the form above to generate and preview the academic certificate.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="register-section">
+          <div class="panel-header">
+            <h2 class="panel-title">Register Existing Certificate on Blockchain</h2>
+          </div>
+          <div class="panel-body">
+            <form id="register-cert-form" novalidate style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+              <div class="form-group" style="flex:1;min-width:260px;margin-bottom:0;">
+                <label class="form-label" for="register-cert-id">Certificate ID</label>
+                <input type="text" id="register-cert-id" name="certificateId" class="form-control mono" placeholder="Enter Certificate ID to register SHA-256 hash" required />
+                <span class="field-error"></span>
+              </div>
+              <button type="submit" id="direct-register-submit" class="btn btn-primary" style="margin-top:26px;">
+                <i class="fa-solid fa-cubes"></i> REGISTER CERTIFICATE ON BLOCKCHAIN
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/certificate.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    if (window.Auth.initDashboardShell('admin')) {
+      window.AdminModule.initGenerateCertificate();
+    }
+  </script>
+</body>
+</html>

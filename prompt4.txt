@@ -1,0 +1,151 @@
+TASK: ADD ALL STUDENT RECORDS TO THE ADMIN DASHBOARD
+
+I want you to add the following 55 student details to my existing Blockchain-Based Academic Certificate Verification System.
+
+IMPORTANT REQUIREMENTS:
+
+1. Add all 55 students to the MongoDB database.
+2. Display all students in the Admin Dashboard under a section named "Student Management".
+3. Create a clean and professional student table with:
+   - Sl. No.
+   - Student Name
+   - USN
+   - Registration Status
+   - Actions
+4. Add search functionality using student name or USN.
+5. Add filtering by academic year based on USN.
+6. Allow Admin to view, edit and delete student records.
+7. Allow Admin to add new students.
+8. Connect everything to the actual MongoDB database.
+9. Do not use dummy or hardcoded frontend records.
+10. Do not create duplicate student records if the same data is imported again.
+11. Preserve all existing project functionality.
+12. Make sure these student records can be used to validate student USNs during student signup.
+13. Do not automatically create login accounts or passwords for these students. These are student master records only.
+14. After insertion, show the total number of registered student records in the Admin Dashboard.
+
+STUDENT DETAILS TO INSERT:
+
+| Sl. No. | Student Name | USN |
+|---|---|---|
+| 1 | MANU CHAVHAN | 1AK22CS048 |
+| 2 | A M P DHANANJAY | 1AK24CS001 |
+| 3 | ADITHYA K M | 1AK24CS003 |
+| 4 | AJAY C K | 1AK24CS004 |
+| 5 | AJITH KUMAR | 1AK24CS005 |
+| 6 | AKASH C | 1AK24CS006 |
+| 7 | AKSHATA D S | 1AK24CS007 |
+| 8 | AMBIKA D | 1AK24CS008 |
+| 9 | AMEER | 1AK24CS009 |
+| 10 | ANIL K H | 1AK24CS010 |
+| 11 | ANKITHA R S | 1AK24CS011 |
+| 12 | AYYANNA | 1AK24CS012 |
+| 13 | B PREETHI | 1AK24CS013 |
+| 14 | B T YASHASWINI | 1AK24CS014 |
+| 15 | BABY H K | 1AK24CS015 |
+| 16 | BASAVA | 1AK24CS016 |
+| 17 | BHAGYASHREE PATIL | 1AK24CS017 |
+| 18 | BHOOMIKA | 1AK24CS018 |
+| 19 | BHOOMIKA S N | 1AK24CS019 |
+| 20 | BINDU N | 1AK24CS021 |
+| 21 | BINDHUSHREE N | 1AK24CS022 |
+| 22 | CHAITHRA D R | 1AK24CS023 |
+| 23 | CHAITRA SHIVANAND SULKUDE | 1AK24CS024 |
+| 24 | CHAYA H | 1AK24CS025 |
+| 25 | CHINMAYI M N | 1AK24CS026 |
+| 26 | DEEKSHITH M | 1AK24CS028 |
+| 27 | DEEKSHITHA R | 1AK24CS029 |
+| 28 | DEEPIKA | 1AK24CS030 |
+| 29 | DHANYASHREE N | 1AK24CS032 |
+| 30 | DISHANTH GOWDA K C | 1AK24CS033 |
+| 31 | GEETA SIDAGOUDA | 1AK24CS034 |
+| 32 | GIRISH H | 1AK24CS035 |
+| 33 | HARSHA S | 1AK24CS037 |
+| 34 | HARSHITHA Y | 1AK24CS038 |
+| 35 | HEMASHREE P | 1AK24CS039 |
+| 36 | JAYASIMHA K N | 1AK24CS040 |
+| 37 | JNANEDRAH V | 1AK24CS041 |
+| 38 | KALPANA | 1AK24CS042 |
+| 39 | KARTHIKEYAA G R | 1AK24CS043 |
+| 40 | KAVERI KULAKARNI | 1AK24CS044 |
+| 41 | KEDARI RAGHU YAMAGAR | 1AK24CS045 |
+| 42 | KIRAN G P | 1AK24CS046 |
+| 43 | M AKSHATA | 1AK24CS047 |
+| 44 | MADHUR | 1AK24CS048 |
+| 45 | MAGALA RAMYA | 1AK24CS049 |
+| 46 | MANASA D R | 1AK24CS051 |
+| 47 | MANASA V | 1AK24CS052 |
+| 48 | SHASHANK | 1AK24CS084 |
+| 49 | DEEPIKA M R | 1AK25CS400 |
+| 50 | JAGADEESH G P | 1AK25CS401 |
+| 51 | MADHUSUDHAN GN | 1AK25CS402 |
+| 52 | NAGARAJA BADIGER | 1AK25CS403 |
+| 53 | NAYAN KUMAR D L | 1AK25CS404 |
+| 54 | SINCHANA S U | 1AK25CS405 |
+| 55 | VENUGOPAL | 1AK25CS406 |
+
+FINAL VERIFICATION:
+
+After inserting the records:
+
+- Verify that all 55 students are saved in MongoDB.
+- Verify that every USN is unique.
+- Verify that all names and USNs match the provided list exactly.
+- Show the total count as 55.
+- Ensure the Admin Dashboard displays all records.
+- Test searching for AMBIKA D using USN 1AK24CS008.
+- Test student signup validation using an existing USN and a USN that is not in the database.
+
+Do not say the task is completed until the records are actually inserted and verified in MongoDB.
+
+UPDATE ALL 55 EXISTING STUDENT RECORDS IN THE MONGODB DATABASE.
+
+For every student in the previously provided list, add the following details:
+
+1. **Email ID:** Generate using the student's USN in lowercase.
+
+   Format:
+   USN@gmail.com
+
+   Example:
+   USN: 1AK24CS008
+   Email: 1ak24cs008@gmail.com
+
+2. **Department:** Computer Science and Engineering
+
+3. **Course Name:** B.Tech Computer Science
+
+4. **College Name:** Akshaya Institute of Technology, Tumakuru
+
+5. **Academic Year:** 2024-26
+
+IMPORTANT INSTRUCTIONS:
+
+- Apply these details to all 55 students.
+- Generate a separate email ID using each student's exact USN.
+- Keep all student names and USNs unchanged.
+- Update existing MongoDB student records instead of creating duplicate records.
+- Ensure each email ID is unique.
+- Display all these additional fields in the Admin Dashboard's Student Management section.
+- Allow Admin to view the complete student details.
+- Use these email IDs as the expected institutional email addresses for student registration validation, according to the existing authentication design.
+- Do not automatically create student login accounts or passwords.
+- Do not send emails or claim that these addresses have been verified.
+- Verify that all 55 records have the correct details after updating.
+
+FINAL EXPECTED RESULT:
+
+Total Students: 55
+
+Every student record must contain:
+
+- Student Name
+- USN
+- Email ID
+- Department
+- Course Name
+- College Name
+- Academic Year
+- Registration Status
+
+Confirm the MongoDB update and display the final student count in the Admin Dashboard.

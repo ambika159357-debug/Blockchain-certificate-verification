@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain-Based Academic Certificate Verification System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo/logo.svg" alt="BCVS Logo" />
+        <span>Blockchain Certificate Verification System</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#introduction">Overview</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#portals">Portals</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="./verifier-login.html" class="btn btn-outline-light btn-sm">Verify Certificate</a>
+        <a href="./signup.html" class="btn btn-outline-light btn-sm">Sign Up</a>
+        <a href="./login.html" class="btn btn-primary btn-sm">Sign In</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          SHA-256 Cryptographic Hashing &amp; Blockchain Ledger
+        </div>
+        <h1>Blockchain-Based Academic Certificate Verification System</h1>
+        <p>
+          Empowering educational institutions to issue tamper-proof academic credentials while enabling students
+          and employers to verify certificate authenticity in seconds using SHA-256 digests and immutable blockchain records.
+        </p>
+        <div class="hero-cta">
+          <a href="./verifier-login.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-magnifying-glass"></i> Verify a Certificate
+          </a>
+          <a href="./signup.html" class="btn btn-outline-light btn-lg">
+            <i class="fa-solid fa-user-plus"></i> Sign Up
+          </a>
+          <a href="./login.html" class="btn btn-outline-light btn-lg">
+            <i class="fa-solid fa-right-to-bracket"></i> Access Role Portals
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="./assets/images/hero-illustration.svg" alt="Blockchain Academic Certificate Verification Illustration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section class="section section-alt" id="introduction">
+    <div class="container intro-split">
+      <div>
+        <span class="section-eyebrow">Trustworthy Academic Credentials</span>
+        <h2>Eliminate Credential Forgery with Cryptographic Proof</h2>
+        <p style="color:var(--slate-600);">
+          Traditional paper and static PDF certificates are vulnerable to unauthorized alterations and slow manual
+          verification. Our platform anchors each issued certificate's unique SHA-256 fingerprint onto a blockchain
+          ledger, creating an auditable, permanent source of truth.
+        </p>
+        <ul class="intro-list">
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span><strong>Zero Tampering:</strong> Even a single character change alters the SHA-256 hash and fails verification.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span><strong>Instant Verification:</strong> Employers and verifiers validate PDFs or Certificate IDs in real time.</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            <span><strong>Revocation Support:</strong> Institutions can revoke compromised credentials with transparent status tracking.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-fingerprint"></i></div>
+          <h3>SHA-256 Integrity</h3>
+          <p>Every generated certificate PDF produces a deterministic cryptographic hash.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-cubes"></i></div>
+          <h3>On-Chain Anchoring</h3>
+          <p>Certificate hashes and issuance metadata are recorded with a transaction reference.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-user-shield"></i></div>
+          <h3>Role-Based Access</h3>
+          <p>Dedicated portals for Institution Admins, Students, and External Verifiers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h3>Audit Trail</h3>
+          <p>Complete verification history logs for institutional compliance and oversight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How the System Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Workflow</span>
+        <h2>How the System Works</h2>
+        <p>Four transparent steps from academic issuance to independent employer verification.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Certificate Issuance</h3>
+          <p>Institutional administrators enroll students and generate official academic certificates with verified metadata.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>SHA-256 Hash Generation</h3>
+          <p>The backend computes a unique 256-bit cryptographic digest from the issued certificate document.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Blockchain Registration</h3>
+          <p>The certificate hash and identifier are registered on the blockchain, returning an immutable transaction reference.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3>Certificate Verification</h3>
+          <p>Verifiers upload a PDF or enter a Certificate ID to confirm authenticity, integrity, and revocation status.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features & Benefits -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Capabilities</span>
+        <h2>Features &amp; Benefits</h2>
+        <p>Built for universities, graduates, and hiring organizations requiring dependable verification.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>PDF Generation &amp; Download</h3>
+          <p>Generate formatted academic certificates, preview them immediately, and download official PDF copies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-share-nodes"></i></div>
+          <h3>Easy Credential Sharing</h3>
+          <p>Students can view their records, copy their Certificate ID, and share it directly with employers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><i class="fa-solid fa-ban"></i></div>
+          <h3>Controlled Revocation</h3>
+          <p>Administrators can revoke invalid certificates with documented reasons, reflected instantly during checks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Login Portals -->
+  <section class="section" id="portals">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Access Portals</span>
+        <h2>Sign In to Your Role</h2>
+        <p>Select your role to access institutional management, student credentials, or certificate verification.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="role-card">
+          <div>
+            <div class="icon-box"><i class="fa-solid fa-building-columns"></i></div>
+            <h3>Admin Portal</h3>
+            <p>Manage student records, generate &amp; register certificates on-chain, revoke credentials, and audit verification logs.</p>
+          </div>
+          <a href="./admin-login.html" class="btn btn-primary">
+            Admin Login <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <div class="icon-box"><i class="fa-solid fa-user-graduate"></i></div>
+            <h3>Student Portal</h3>
+            <p>Access your profile, view issued academic certificates, download PDFs, and share Certificate IDs with employers.</p>
+          </div>
+          <a href="./student-login.html" class="btn btn-primary">
+            Student Login <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="role-card">
+          <div>
+            <div class="icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>Verifier Portal</h3>
+            <p>Upload certificate PDFs for SHA-256 hash comparison or verify Certificate IDs against live blockchain records.</p>
+          </div>
+          <a href="./verifier-login.html" class="btn btn-primary">
+            Verifier Login <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px;">
+            <img src="./assets/logo/logo.svg" alt="BCVS Logo" />
+            <span>Blockchain Certificate Verification System</span>
+          </div>
+          <p style="margin:0;max-width:380px;color:var(--slate-400);">
+            Academic credential issuance and verification platform powered by SHA-256 cryptographic hashing and blockchain anchoring.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#introduction">Overview</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="./login.html">All Login Portals</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>User Portals</h4>
+          <ul>
+            <li><a href="./admin-login.html">Admin Login</a></li>
+            <li><a href="./student-login.html">Student Login</a></li>
+            <li><a href="./verifier-login.html">Verifier Login</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Blockchain-Based Academic Certificate Verification System. All rights reserved.</span>
+        <span>SHA-256 &amp; Blockchain Verified</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navbar = document.getElementById('main-navbar');
+    if (navToggle && navbar) {
+      navToggle.addEventListener('click', () => {
+        navbar.classList.toggle('nav-open');
+      });
+    }
+  </script>
+</body>
+</html>

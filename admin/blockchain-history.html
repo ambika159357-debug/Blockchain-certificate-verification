@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain Registration History | Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../assets/logo/logo.svg" alt="BCVS Logo" />
+          <span>BCVS Admin</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-role">Administration</div>
+      <nav class="sidebar-nav">
+        <a href="./dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i> Dashboard Overview</a>
+        <a href="./add-student.html" class="sidebar-link"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+        <a href="./students.html" class="sidebar-link"><i class="fa-solid fa-users"></i> View Students</a>
+        <a href="./generate-certificate.html" class="sidebar-link"><i class="fa-solid fa-file-circle-plus"></i> Generate Certificate</a>
+        <a href="./generate-certificate.html#register-section" class="sidebar-link"><i class="fa-solid fa-link"></i> Register Certificate</a>
+        <a href="./certificate-records.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i> Certificate Records</a>
+        <a href="./blockchain-history.html" class="sidebar-link active"><i class="fa-solid fa-cubes"></i> Blockchain History</a>
+        <a href="./revoke-certificate.html" class="sidebar-link"><i class="fa-solid fa-ban"></i> Revoke Certificate</a>
+        <a href="./verification-history.html" class="sidebar-link"><i class="fa-solid fa-clock-rotate-left"></i> Verification History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link sidebar-logout" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="topbar-title">Blockchain Registration History</h1>
+        </div>
+        <div class="topbar-user">
+          <span class="user-pill"><i class="fa-solid fa-user-shield"></i> <span id="topbar-user-name">Admin</span></span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="page-alert" class="hidden"></div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Ganache &amp; Smart Contract Diagnostics</h2>
+          </div>
+          <div class="panel-body" id="blockchain-diagnostics-box">
+            <div class="loading-state"><span class="spinner"></span> Checking Ganache RPC &amp; contract status...</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">On-Chain Certificate Registrations &amp; Failures</h2>
+            <a href="./generate-certificate.html#register-section" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-link"></i> Register Certificate
+            </a>
+          </div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Certificate ID</th>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>Certificate Type</th>
+                    <th>Issue Date</th>
+                    <th>SHA-256 Hash</th>
+                    <th>Blockchain Tx Hash / Error</th>
+                    <th>Registration Status</th>
+                  </tr>
+                </thead>
+                <tbody id="blockchain-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js?v=20261222"></script>
+  <script src="../js/validation.js?v=20261222"></script>
+  <script src="../js/api.js?v=20261222"></script>
+  <script src="../js/auth.js?v=20261222"></script>
+  <script src="../js/certificate.js?v=20261222"></script>
+  <script src="../js/admin.js?v=20261222"></script>
+  <script>
+    if (window.Auth.initDashboardShell('admin')) {
+      window.AdminModule.initBlockchainHistory();
+    }
+  </script>
+</body>
+</html>

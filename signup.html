@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Blockchain Certificate Verification System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/certificate.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo/logo.svg" alt="BCVS Logo" />
+        <span>Blockchain Certificate Verification System</span>
+      </a>
+
+      <div class="auth-aside-content">
+        <h1>Create Your Account</h1>
+        <p>
+          Register as a Student (validated against institutional records) or as an Employer / Verifier to verify blockchain-anchored academic credentials.
+        </p>
+        <ul class="auth-highlights">
+          <li><i class="fa-solid fa-user-graduate"></i><span>Students: Access &amp; share your issued certificates</span></li>
+          <li><i class="fa-solid fa-building"></i><span>Verifiers: Validate PDFs &amp; Certificate IDs</span></li>
+          <li><i class="fa-solid fa-envelope-circle-check"></i><span>Email verification &amp; secure JWT sessions</span></li>
+        </ul>
+      </div>
+
+      <div style="font-size:0.85rem;color:var(--slate-400);">
+        <a href="./index.html" style="color:var(--white);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card" style="max-width:480px;">
+        <div class="auth-card-header">
+          <span class="auth-role-pill"><i class="fa-solid fa-user-plus"></i> Public Registration</span>
+          <h2>Sign Up</h2>
+          <p>Select your role to register. Admin accounts are provisioned by institutions only.</p>
+        </div>
+
+        <div class="mode-tabs" style="margin-bottom:18px;">
+          <button type="button" class="mode-tab active" id="signup-tab-student" style="flex:1;">
+            <i class="fa-solid fa-user-graduate"></i> Student
+          </button>
+          <button type="button" class="mode-tab" id="signup-tab-verifier" style="flex:1;">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> Verifier / Employer
+          </button>
+        </div>
+
+        <div id="signup-alert" class="hidden"></div>
+
+        <!-- Student Registration Form -->
+        <form id="student-signup-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="student-fullname">Full Name</label>
+            <input type="text" id="student-fullname" name="fullName" class="form-control" placeholder="e.g., Aarav Sharma" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-usn">USN / Student ID</label>
+            <input type="text" id="student-usn" name="studentId" class="form-control" placeholder="e.g., 1RV22CS001" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-email">Email Address</label>
+            <input type="email" id="student-email" name="email" class="form-control" placeholder="student@college.edu" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-signup-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="student-signup-password" name="password" class="form-control" placeholder="Minimum 8 characters" required />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-confirm-password">Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="student-confirm-password" name="confirmPassword" class="form-control" placeholder="Re-enter password" required />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <button type="submit" id="student-signup-btn" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-user-plus"></i> Register as Student
+          </button>
+        </form>
+
+        <!-- Verifier Registration Form -->
+        <form id="verifier-signup-form" class="hidden" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="verifier-fullname">Full Name</label>
+            <input type="text" id="verifier-fullname" name="fullName" class="form-control" placeholder="e.g., Priya Nair" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="verifier-org">Organization Name</label>
+            <input type="text" id="verifier-org" name="organizationName" class="form-control" placeholder="e.g., Acme Technologies" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="verifier-official-email">Official Email</label>
+            <input type="email" id="verifier-official-email" name="email" class="form-control" placeholder="hr@company.com" required />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="verifier-signup-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="verifier-signup-password" name="password" class="form-control" placeholder="Minimum 8 characters" required />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="verifier-confirm-password">Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="verifier-confirm-password" name="confirmPassword" class="form-control" placeholder="Re-enter password" required />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <button type="submit" id="verifier-signup-btn" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-building"></i> Register as Verifier
+          </button>
+        </form>
+
+        <!-- Email Verification Panel -->
+        <div id="email-verify-panel" class="hidden">
+          <div style="margin-bottom:14px;">
+            <span id="email-verify-status-badge" class="badge badge-warning">
+              <i class="fa-solid fa-clock"></i> Pending Email Verification
+            </span>
+          </div>
+          <form id="email-verify-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="verify-token-input">Email Verification Token</label>
+              <input type="text" id="verify-token-input" name="token" class="form-control mono" placeholder="Paste verification token" required />
+              <span class="field-error"></span>
+            </div>
+            <button type="submit" id="verify-email-btn" class="btn btn-success" style="width:100%;">
+              <i class="fa-solid fa-envelope-circle-check"></i> Verify Email &amp; Activate Account
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-footer-links">
+          <span>Already have an account? <a href="./login.html">Sign In</a></span>
+          <span>Have a verification token? <a href="#" id="show-verify-panel-link">Verify Email</a></span>
+          <span><a href="./index.html">Return to Homepage</a></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    window.Auth.initSignupPage();
+  </script>
+</body>
+</html>

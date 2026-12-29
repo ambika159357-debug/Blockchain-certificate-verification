@@ -1,0 +1,178 @@
+TASK: IMPLEMENT CERTIFICATE REGISTRATION, PROFESSIONAL CERTIFICATE DESIGN AND BLOCKCHAIN VERIFICATION
+
+Update my existing Blockchain-Based Academic Certificate Verification System.
+
+Use the existing 55 student records and previously configured certificate categories.
+
+## 1. CERTIFICATE ISSUE DATE
+
+Set the requested certificate issue date to:
+
+17-12-2026
+
+Apply this date to the generated certificate records and certificate designs.
+
+Store the date consistently in MongoDB and display it as DD-MM-YYYY.
+
+Do not confuse issue date with actual course completion date or hackathon event date. Those dates must be based on confirmed records.
+
+## 2. CERTIFICATE REGISTRATION
+
+Implement a complete Certificate Registration feature in the Admin Dashboard.
+
+Add a button called:
+
+REGISTER CERTIFICATE ON BLOCKCHAIN
+
+Registration workflow:
+
+1. Admin selects a student.
+2. Admin selects certificate type.
+3. Admin enters or confirms certificate details.
+4. System generates the certificate PDF.
+5. Backend calculates the SHA-256 hash of the final PDF.
+6. Backend generates a unique Certificate ID.
+7. System connects to the configured Ganache/Ethereum network.
+8. Smart contract registers the Certificate ID and document hash.
+9. Backend saves certificate metadata in MongoDB.
+10. Display the blockchain transaction hash and registration status.
+
+Only register approved genuine certificates. Keep sample/demo certificates separate and clearly marked.
+
+## 3. CERTIFICATE REGISTRATION STATUS
+
+Display these statuses:
+
+- GENERATED
+- PENDING APPROVAL
+- REGISTERED ON BLOCKCHAIN
+- REGISTRATION FAILED
+- REVOKED
+- DEMO CERTIFICATE
+
+Show:
+
+- Certificate ID
+- Student Name
+- USN
+- Certificate Type
+- Issue Date: 17-12-2026
+- SHA-256 Hash
+- Blockchain Transaction Hash
+- Registration Status
+
+Do not show REGISTERED ON BLOCKCHAIN unless the transaction has actually succeeded and the contract record is confirmed.
+
+## 4. PROFESSIONAL CERTIFICATE DESIGN
+
+Make both certificate designs attractive and professional.
+
+Use A4 landscape format.
+
+### Java Course Completion Certificate
+
+Title:
+CERTIFICATE OF COURSE COMPLETION
+
+Course:
+OBJECT ORIENTED PROGRAMMING IN JAVA
+
+Learning Platform:
+Infosys Springboard
+
+College:
+AKSHAYA INSTITUTE OF TECHNOLOGY, TUMAKURU
+
+Department:
+Computer Science and Engineering
+
+Include:
+- Student name in prominent typography
+- USN
+- Course name
+- Issue date: 17-12-2026
+- Unique Certificate ID
+- Authorized signature section
+- College seal/logo placeholder, only using authorized assets
+- Decorative academic border
+
+### Hackathon Participation Certificate
+
+Title:
+CERTIFICATE OF PARTICIPATION
+
+Event:
+HACKATHON
+
+College:
+AKSHAYA INSTITUTE OF TECHNOLOGY, TUMAKURU
+
+Department:
+Computer Science and Engineering
+
+Include:
+- Student name
+- USN
+- Event name
+- Issue date: 17-12-2026
+- Unique Certificate ID
+- Authorized signature section
+- Professional decorative border
+
+## 5. DESIGN REQUIREMENTS
+
+Make the certificates visually impressive:
+
+- Elegant navy blue and gold colour theme.
+- Professional serif title font.
+- Clear and readable student name.
+- Balanced spacing and alignment.
+- Decorative double-line border.
+- Subtle academic background pattern.
+- Properly aligned signature sections.
+- High-quality PDF output.
+- No overlapping text or clipped content.
+
+Do not imitate an official Infosys certificate or use its logo without authorization. Clearly identify the actual issuing authority.
+
+## 6. ADMIN DASHBOARD
+
+Add these actions:
+
+- Generate Certificate
+- Preview Certificate
+- Download PDF
+- Approve Certificate
+- Register on Blockchain
+- Verify Certificate
+- Revoke Certificate
+
+Add a separate Blockchain Registration History page.
+
+## 7. VERIFIER DASHBOARD
+
+Allow verifiers to:
+
+1. Upload a certificate PDF.
+2. Enter a Certificate ID.
+3. Verify its blockchain registration.
+4. Compare the uploaded PDF SHA-256 hash.
+5. Check revocation status.
+
+Display the result clearly:
+
+- VALID
+- MODIFIED
+- REVOKED
+- NOT FOUND
+- VERIFICATION UNAVAILABLE
+
+DEMO certificates must never appear as genuine VALID academic credentials.
+
+## 8. FINAL TESTING
+
+Test the following:
+
+- Generate all 55 Java course sample certificates.
+- Generate 10 hackathon participation sample certificates.
+- Check the issue date is 

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Records | Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/certificate.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../assets/logo/logo.svg" alt="BCVS Logo" />
+          <span>BCVS Admin</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-role">Administration</div>
+      <nav class="sidebar-nav">
+        <a href="./dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i> Dashboard Overview</a>
+        <a href="./add-student.html" class="sidebar-link"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+        <a href="./students.html" class="sidebar-link"><i class="fa-solid fa-users"></i> View Students</a>
+        <a href="./generate-certificate.html" class="sidebar-link"><i class="fa-solid fa-file-circle-plus"></i> Generate Certificate</a>
+        <a href="./generate-certificate.html#register-section" class="sidebar-link"><i class="fa-solid fa-link"></i> Register Certificate</a>
+        <a href="./certificate-records.html" class="sidebar-link active"><i class="fa-solid fa-folder-open"></i> Certificate Records</a>
+        <a href="./blockchain-history.html" class="sidebar-link"><i class="fa-solid fa-cubes"></i> Blockchain History</a>
+        <a href="./revoke-certificate.html" class="sidebar-link"><i class="fa-solid fa-ban"></i> Revoke Certificate</a>
+        <a href="./verification-history.html" class="sidebar-link"><i class="fa-solid fa-clock-rotate-left"></i> Verification History</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link sidebar-logout" data-action="logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="topbar-title">Certificate Records</h1>
+        </div>
+        <div class="topbar-user">
+          <span class="user-pill"><i class="fa-solid fa-user-shield"></i> <span id="topbar-user-name">Admin</span></span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div id="page-alert" class="hidden"></div>
+
+        <section class="stats-grid" id="bulk-reg-stats">
+          <div class="stat-card">
+            <div><div class="stat-label">Total Certificates</div><div class="stat-value" id="reg-stat-total">--</div></div>
+            <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Java Course</div><div class="stat-value" id="reg-stat-java">--</div></div>
+            <div class="stat-icon"><i class="fa-brands fa-java"></i></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Hackathon</div><div class="stat-value" id="reg-stat-hackathon">--</div></div>
+            <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Successfully Registered</div><div class="stat-value" id="reg-stat-registered">--</div></div>
+            <div class="stat-icon"><i class="fa-solid fa-link"></i></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Pending Registration</div><div class="stat-value" id="reg-stat-pending">--</div></div>
+            <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Failed Registration</div><div class="stat-value" id="reg-stat-failed">--</div></div>
+            <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Bulk Certificate Registration</h2>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="bulk-register-all-btn" class="btn btn-success btn-sm">
+                <i class="fa-solid fa-cubes"></i> Bulk Certificate Registration
+              </button>
+              <button type="button" id="test-blockchain-reg-btn" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-flask-vial"></i> Run Blockchain Test Certificate
+              </button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <p style="margin:0;color:var(--slate-600);font-size:0.9rem;">
+              Only approved genuine certificates are registered on-chain. Sample/Demo or unapproved certificates remain marked as <strong>DEMO CERTIFICATE</strong> / <strong>PENDING APPROVAL</strong> until confirmed by the Admin.
+            </p>
+            <div id="bulk-reg-progress" class="hidden" style="margin-top:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;">
+                <span id="bulk-reg-progress-label">Submitting approved certificates to blockchain...</span>
+                <span class="spinner" style="width:14px;height:14px;"></span>
+              </div>
+              <progress style="width:100%;height:10px;"></progress>
+            </div>
+            <div id="test-blockchain-result" class="hidden" style="margin-top:14px;"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Certificate Management</h2>
+            <a href="./generate-certificate.html" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-plus"></i> Custom Academic Certificate
+            </a>
+          </div>
+          <div class="panel-body">
+            <div class="mode-tabs">
+              <button type="button" class="mode-tab active" id="cert-tab-java">
+                <i class="fa-brands fa-java"></i> Java Course Completion (55)
+              </button>
+              <button type="button" class="mode-tab" id="cert-tab-hackathon">
+                <i class="fa-solid fa-trophy"></i> Hackathon Participation (10)
+              </button>
+              <button type="button" class="mode-tab" id="cert-tab-all">
+                <i class="fa-solid fa-folder-open"></i> All Certificate Records
+              </button>
+            </div>
+
+            <!-- TAB 1: Java Course Completion -->
+            <div id="cert-panel-java">
+              <div class="alert alert-info">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                  <strong>Object Oriented Programming in Java (Infosys Springboard)</strong> &mdash; Generated as <strong>SAMPLE / DEMO</strong> certificates until confirmed by the Admin using actual completion records.
+                </div>
+              </div>
+              <div class="table-toolbar">
+                <span style="color:var(--slate-600);font-size:0.9rem;">Department of Computer Science and Engineering &middot; B.Tech Computer Science &middot; 2024-26</span>
+                <button type="button" id="bulk-generate-java-btn" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-bolt"></i> Bulk Generate All 55 (Sample)
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sl. No.</th>
+                      <th>Student Name</th>
+                      <th>USN</th>
+                      <th>Certificate ID</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="java-course-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 2: Hackathon Participation -->
+            <div id="cert-panel-hackathon" class="hidden">
+              <div class="alert alert-info">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                  <strong>Hackathon Participation</strong> &mdash; Includes the 4 required students plus 6 randomly selected students (persisted in MongoDB). Generated as <strong>SAMPLE / DEMO</strong> certificates until Admin confirms participation details.
+                </div>
+              </div>
+              <div class="table-toolbar">
+                <span style="color:var(--slate-600);font-size:0.9rem;">Akshaya Institute of Technology, Tumakuru &middot; 10 Selected Students</span>
+                <button type="button" id="bulk-generate-hackathon-btn" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-bolt"></i> Bulk Generate All 10 (Sample)
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sl. No.</th>
+                      <th>Student Name</th>
+                      <th>USN</th>
+                      <th>Certificate ID</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hackathon-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 3: All Issued Records -->
+            <div id="cert-panel-all" class="hidden">
+              <div class="table-toolbar">
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="certificate-search" class="form-control" placeholder="Search by Certificate ID, student name, or Tx reference..." />
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Certificate ID</th>
+                      <th>Student Name / USN</th>
+                      <th>Certificate Type</th>
+                      <th>Issue Date</th>
+                      <th>SHA-256 Hash</th>
+                      <th>Registration Status</th>
+                      <th>Blockchain Tx Hash</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="certificates-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="preview-modal">
+          <div class="panel-header">
+            <h2 class="panel-title">Certificate Preview</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('preview-modal').classList.add('hidden')">
+              Close Preview
+            </button>
+          </div>
+          <div class="panel-body" id="preview-modal-body"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js?v=20261222"></script>
+  <script src="../js/validation.js?v=20261222"></script>
+  <script src="../js/api.js?v=20261222"></script>
+  <script src="../js/auth.js?v=20261222"></script>
+  <script src="../js/certificate.js?v=20261222"></script>
+  <script src="../js/admin.js?v=20261222"></script>
+  <script>
+    if (window.Auth.initDashboardShell('admin')) {
+      window.AdminModule.initCertificateRecords();
+    }
+  </script>
+</body>
+</html>

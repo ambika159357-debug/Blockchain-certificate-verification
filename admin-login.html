@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Blockchain Certificate Verification System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo/logo.svg" alt="BCVS Logo" />
+        <span>Blockchain Certificate Verification System</span>
+      </a>
+
+      <div class="auth-aside-content">
+        <h1>Institution Administrator Portal</h1>
+        <p>
+          Enroll students, generate academic certificates, register SHA-256 hashes on the blockchain, and manage revocations.
+        </p>
+        <ul class="auth-highlights">
+          <li><i class="fa-solid fa-user-plus"></i><span>Student enrollment &amp; registry</span></li>
+          <li><i class="fa-solid fa-award"></i><span>Certificate generation &amp; PDF export</span></li>
+          <li><i class="fa-solid fa-link"></i><span>Blockchain registration &amp; revocation</span></li>
+        </ul>
+      </div>
+
+      <div style="font-size:0.85rem;color:var(--slate-400);">
+        <a href="./index.html" style="color:var(--white);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="auth-role-pill"><i class="fa-solid fa-building-columns"></i> Admin Portal</span>
+          <h2>Admin Sign In</h2>
+          <p>Enter your institutional administrator credentials.</p>
+        </div>
+
+        <div id="login-alert" class="hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="admin-identifier">Email / Username</label>
+            <input
+              type="text"
+              id="admin-identifier"
+              name="identifier"
+              class="form-control"
+              placeholder="admin@institution.edu"
+              autocomplete="username"
+              required
+            />
+            <span class="field-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="admin-password">Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="admin-password"
+                name="password"
+                class="form-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-right-to-bracket"></i> Login as Admin
+          </button>
+        </form>
+
+        <div class="auth-footer-links">
+          <span>Switch portal: <a href="./student-login.html">Student Login</a> &middot; <a href="./verifier-login.html">Verifier Login</a></span>
+          <span><a href="./index.html">Return to Homepage</a></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    window.Auth.initLoginForm('admin');
+  </script>
+</body>
+</html>

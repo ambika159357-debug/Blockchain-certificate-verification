@@ -1,0 +1,345 @@
+# TASK: FRONTEND DEVELOPMENT
+
+## Project Title
+Blockchain-Based Academic Certificate Verification System
+
+## 1. PROJECT OVERVIEW
+
+Develop a complete, modern, responsive web application named **Blockchain Certificate Verification System**.
+
+The application helps educational institutions issue academic certificates and allows students and employers to verify certificate authenticity using SHA-256 hashing and blockchain records.
+
+The system has three primary user roles:
+
+1. Admin – Manages students and issues certificates.
+2. Student – Views, downloads and shares certificates.
+3. Verifier – Uploads certificates or enters certificate IDs to verify authenticity.
+
+The frontend must connect to a separately developed backend through REST APIs.
+
+## 2. TECHNOLOGY STACK
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Bootstrap 5 or custom CSS
+- Font Awesome icons
+- Fetch API for backend communication
+
+Do not use React, Angular or Vue unless absolutely necessary. Use HTML, CSS and JavaScript.
+
+## 3. TASKS AND MODULES
+
+### TASK 1: Landing Page
+
+Create an attractive homepage containing:
+
+- Project logo and navigation bar.
+- Project name: Blockchain-Based Academic Certificate Verification System.
+- Hero section explaining the purpose.
+- Introduction to blockchain certificate verification.
+- How the system works:
+  1. Certificate Issuance.
+  2. SHA-256 Hash Generation.
+  3. Blockchain Registration.
+  4. Certificate Verification.
+- Features and benefits.
+- Admin, Student and Verifier login links.
+- Footer with project information.
+
+### TASK 2: Authentication Module
+
+Create separate login interfaces for:
+
+**Admin Login**
+- Email / Username
+- Password
+- Login button
+
+**Student Login**
+- Student ID / Email
+- Password
+- Login button
+
+**Verifier Login**
+- Email
+- Password
+- Login button
+
+Requirements:
+- Connect login forms to backend authentication APIs.
+- Role-based redirection.
+- Form validation.
+- Display meaningful error messages.
+- Store authentication tokens securely using an appropriate approach.
+- Provide logout functionality.
+
+Do not create fake authentication.
+
+### TASK 3: Admin Dashboard
+
+Create a professional admin dashboard with sidebar navigation.
+
+Dashboard sections:
+
+1. Dashboard Overview
+2. Add Student
+3. View Students
+4. Generate Certificate
+5. Register Certificate
+6. Certificate Records
+7. Revoke Certificate
+8. Verification History
+9. Logout
+
+Dashboard Overview should display:
+- Total students.
+- Total certificates issued.
+- Total certificates registered.
+- Total certificates revoked.
+- Total verification requests.
+
+**Add Student Page**
+
+Fields:
+- Student Name
+- USN / Student ID
+- Department
+- College Name
+- Course Name
+- Academic Year
+- Email Address
+
+**Generate Certificate Page**
+
+Fields:
+- Student Name
+- Student ID
+- Certificate ID (generated or assigned by backend)
+- Course / Degree
+- Department
+- Institution Name
+- Academic Year
+- Issue Date
+- Grade / CGPA (where applicable)
+
+Features:
+- Generate certificate button.
+- Certificate preview.
+- Download certificate as PDF.
+- Register certificate through backend.
+
+**Certificate Records Page**
+- Display certificate ID.
+- Student name.
+- Issue date.
+- Registration status.
+- Blockchain transaction reference.
+- View and download options.
+
+**Revoke Certificate Page**
+- Enter certificate ID.
+- Enter revocation reason.
+- Submit revocation request.
+- Display revocation status.
+
+### TASK 4: Student Dashboard
+
+Create a student dashboard with:
+
+- Welcome message.
+- Student profile.
+- Total certificates.
+- Registered certificates.
+- Certificate history.
+
+Features:
+
+1. View Certificates.
+2. Download Certificates.
+3. View Certificate Details.
+4. Copy Certificate ID.
+5. Share Certificate ID with employers.
+6. View blockchain registration status.
+
+Students must only access their own certificates.
+
+### TASK 5: Certificate Verification Module
+
+Create a dedicated verification page.
+
+Provide two verification options:
+
+**Option A: Upload Certificate**
+- Upload PDF certificate.
+- Display selected filename.
+- Verify Certificate button.
+- Send file to backend for SHA-256 hash calculation and blockchain comparison.
+
+**Option B: Certificate ID**
+- Enter unique certificate ID.
+- Verify button.
+- Retrieve certificate registration information from backend.
+
+Display verification results with four possible statuses:
+
+- VALID CERTIFICATE
+- CERTIFICATE MODIFIED
+- CERTIFICATE REVOKED
+- CERTIFICATE NOT FOUND
+
+Display:
+- Certificate ID.
+- Student name, only when authorized.
+- Institution.
+- Certificate issue date.
+- Verification status.
+- Blockchain transaction reference.
+- Verification timestamp.
+
+Do not display a certificate as valid merely because it exists in the database. The backend must confirm the blockchain record and current certificate status.
+
+### TASK 6: Verification History
+
+Create a page showing:
+- Certificate ID.
+- Verification date.
+- Verification result.
+- Verifier information where permitted.
+
+### TASK 7: UI DESIGN
+
+Design requirements:
+
+- Professional academic technology theme.
+- Modern blue, white and dark navy colour palette.
+- Clean dashboard layouts.
+- Responsive sidebar.
+- Attractive cards and tables.
+- Consistent typography.
+- Smooth navigation.
+- Proper spacing.
+- Loading indicators.
+- Success and error notifications.
+- Mobile, tablet and desktop compatibility.
+
+Avoid unnecessary animations.
+
+## 4. FRONTEND FOLDER ARCHITECTURE
+
+Create the following structure:
+
+```text
+frontend/
+│
+├── index.html
+├── login.html
+├── admin-login.html
+├── student-login.html
+├── verifier-login.html
+│
+├── admin/
+│   ├── dashboard.html
+│   ├── add-student.html
+│   ├── students.html
+│   ├── generate-certificate.html
+│   ├── certificate-records.html
+│   ├── revoke-certificate.html
+│   └── verification-history.html
+│
+├── student/
+│   ├── dashboard.html
+│   ├── profile.html
+│   ├── my-certificates.html
+│   └── certificate-details.html
+│
+├── verifier/
+│   ├── dashboard.html
+│   ├── verify-certificate.html
+│   └── verification-history.html
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── logo/
+│
+├── css/
+│   ├── style.css
+│   ├── dashboard.css
+│   ├── auth.css
+│   ├── certificate.css
+│   └── responsive.css
+│
+├── js/
+│   ├── config.js
+│   ├── api.js
+│   ├── auth.js
+│   ├── admin.js
+│   ├── student.js
+│   ├── verifier.js
+│   ├── certificate.js
+│   └── validation.js
+│
+└── README.md
+```
+
+## 5. BACKEND INTEGRATION REQUIREMENTS
+
+The backend will run separately.
+
+Use a configurable API base URL:
+
+`http://localhost:5000/api`
+
+Create reusable JavaScript API functions.
+
+Connect frontend pages to the following backend operations:
+
+- User login and authentication.
+- Student registration and management.
+- Certificate generation.
+- Certificate PDF download.
+- Certificate hash registration.
+- Blockchain registration status.
+- Certificate verification.
+- Certificate revocation.
+- Verification history.
+- Dashboard statistics.
+
+Use actual API responses.
+
+Do not insert hardcoded certificate records or fake verification results.
+
+If an API is unavailable, display a clear message instead of showing fabricated data.
+
+## 6. IMPLEMENTATION RULES
+
+1. Create all frontend folders and files.
+2. Write complete HTML, CSS and JavaScript.
+3. All navigation links must work.
+4. All buttons must perform their intended actions.
+5. Connect forms to backend APIs.
+6. Maintain role-based access.
+7. Ensure responsive design.
+8. Avoid duplicate code.
+9. Do not leave unfinished pages.
+10. Do not use dummy data as actual verification results.
+
+## 7. EXPECTED OUTPUT
+
+A complete frontend website containing:
+
+- Landing page.
+- Three role-based login interfaces.
+- Admin dashboard.
+- Student dashboard.
+- Verifier dashboard.
+- Certificate generation interface.
+- Certificate upload and verification interface.
+- Certificate download and sharing.
+- Revocation interface.
+- Verification history.
+
+The frontend must be ready to integrate with the backend developed separately.
+
+First create the complete folder architecture, then implement every file. Test all frontend navigation and API connections where the backend is available.

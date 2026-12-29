@@ -1,0 +1,161 @@
+# TASK: UPDATE EXISTING BLOCKCHAIN CERTIFICATE VERIFICATION PROJECT
+
+I already have an existing full-stack project named:
+
+Blockchain-Based Academic Certificate Verification System.
+
+I want to introduce a new Sign Up feature and ensure the certificate verification mechanism works correctly.
+
+IMPORTANT: Do not recreate the entire project. Analyze the existing frontend and backend code first. Modify the existing files and folder architecture wherever necessary. Preserve all currently working features.
+
+## TASK 1: SIGN UP MODULE
+
+Add a Sign Up option to the landing page and login page.
+
+Support two public registration roles:
+
+1. Student
+2. Verifier / Employer
+
+Do not allow public Admin registration.
+
+Student registration fields:
+- Full Name
+- USN / Student ID
+- Email Address
+- Password
+- Confirm Password
+
+Verifier registration fields:
+- Full Name
+- Organization Name
+- Official Email
+- Password
+- Confirm Password
+
+Implement:
+- Role selection.
+- Password confirmation.
+- Email uniqueness validation.
+- Student ID uniqueness validation.
+- bcrypt password hashing.
+- JWT authentication.
+- Email verification.
+- Appropriate success and error messages.
+
+For student registration, validate the USN and email against existing institutional student records before granting access.
+
+For verifier registration, implement email verification and an appropriate account activation process.
+
+Create the following endpoints:
+
+POST /api/auth/register/student
+POST /api/auth/register/verifier
+POST /api/auth/verify-email
+POST /api/auth/login
+POST /api/auth/logout
+GET /api/auth/profile
+
+Update the Users MongoDB model appropriately.
+
+## TASK 2: CERTIFICATE VERIFICATION MECHANISM
+
+Implement the following exact verification process.
+
+1. Admin generates the original academic certificate PDF.
+2. Backend calculates SHA-256 hash using the exact PDF bytes.
+3. Backend registers the certificate ID and hash on the Solidity smart contract.
+4. Store the PDF off-chain.
+5. Store certificate metadata in MongoDB.
+6. Verifier uploads the certificate or enters its certificate ID.
+7. Backend retrieves the original registered hash from the blockchain.
+8. For PDF uploads, calculate the SHA-256 hash of the uploaded file.
+9. Compare the two hashes.
+10. Check the certificate revocation status directly from the blockchain.
+11. Return the appropriate verification result.
+
+## TASK 3: VERIFICATION CONDITIONS
+
+VALID CERTIFICATE:
+- Certificate exists on blockchain.
+- Uploaded PDF hash matches the registered hash, when a file is uploaded.
+- Certificate is not revoked.
+- Blockchain transaction and record are confirmed.
+
+CERTIFICATE MODIFIED:
+- Certificate exists.
+- Uploaded PDF hash differs from registered hash.
+
+CERTIFICATE REVOKED:
+- Blockchain record indicates revoked status.
+
+CERTIFICATE NOT FOUND:
+- No matching registered certificate exists.
+
+VERIFICATION UNAVAILABLE:
+- Blockchain RPC is unavailable or the blockchain state cannot be reliably retrieved.
+
+Never return VALID CERTIFICATE if blockchain verification has failed.
+
+For verification by Certificate ID, confirm blockchain registration and revocation status. Explain that ID-only verification confirms the registered record, not the integrity of an uploaded PDF.
+
+## TASK 4: SECURITY
+
+- Only authorized admins can issue certificates.
+- Only authorized issuer wallets can register hashes.
+- Only authorized admins can revoke certificates.
+- Students can access only their own certificates.
+- Verifiers cannot access unauthorized student information.
+- Keep private keys in backend environment variables.
+- Never expose blockchain private keys to frontend.
+- Do not store student personal details on-chain.
+
+## TASK 5: FRONTEND UPDATES
+
+Add:
+- Sign Up button on landing page.
+- Registration page.
+- Student registration form.
+- Verifier registration form.
+- Login link on registration page.
+- Success and error notifications.
+- Email verification status.
+- Role-based dashboard redirection.
+
+Keep the existing design consistent.
+
+## TASK 6: BACKEND UPDATES
+
+Update:
+- User model.
+- Authentication controller.
+- Authentication routes.
+- Authentication middleware.
+- Role-based authorization.
+- Registration validation.
+- Certificate verification service.
+- Blockchain service.
+
+Add any new files only when necessary.
+
+## TASK 7: TESTING
+
+Test:
+- Student sign up.
+- Verifier sign up.
+- Duplicate registration.
+- Invalid student ID.
+- Login after registration.
+- Valid certificate verification.
+- Modified certificate verification.
+- Revoked certificate verification.
+- Certificate not found.
+- Blockchain unavailable.
+
+## EXPECTED OUTPUT
+
+A working Sign Up and Login system integrated into the existing project, with real database authentication and reliable blockchain-based certificate verification.
+
+Before making changes, inspect the existing code and identify which files need modification. Do not overwrite working code unnecessarily.
+
+After implementation, provide a list of modified files, new files, API endpoints and testing results.

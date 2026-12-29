@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Login Portal | Blockchain Certificate Verification System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo/logo.svg" alt="BCVS Logo" />
+        <span>Blockchain Certificate Verification System</span>
+      </a>
+
+      <div class="auth-aside-content">
+        <h1>Role-Based Access to Academic Credentials</h1>
+        <p>
+          Choose the portal that matches your role to issue, manage, download, or verify blockchain-backed academic certificates.
+        </p>
+        <ul class="auth-highlights">
+          <li><i class="fa-solid fa-shield-halved"></i><span>Authenticated REST API sessions</span></li>
+          <li><i class="fa-solid fa-fingerprint"></i><span>SHA-256 integrity validation</span></li>
+          <li><i class="fa-solid fa-cubes"></i><span>Live blockchain registration checks</span></li>
+        </ul>
+      </div>
+
+      <div style="font-size:0.85rem;color:var(--slate-400);">
+        <a href="./index.html" style="color:var(--white);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="auth-role-pill"><i class="fa-solid fa-lock"></i> Authentication Portal</span>
+          <h2>Choose Your Role</h2>
+          <p>Select a login interface to continue.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a href="./admin-login.html" class="portal-option">
+            <div class="portal-option-left">
+              <div class="portal-icon"><i class="fa-solid fa-building-columns"></i></div>
+              <div>
+                <h3>Admin Login</h3>
+                <p>Manage students &amp; issue certificates</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--slate-400);"></i>
+          </a>
+
+          <a href="./student-login.html" class="portal-option">
+            <div class="portal-option-left">
+              <div class="portal-icon"><i class="fa-solid fa-user-graduate"></i></div>
+              <div>
+                <h3>Student Login</h3>
+                <p>View, download &amp; share certificates</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--slate-400);"></i>
+          </a>
+
+          <a href="./verifier-login.html" class="portal-option">
+            <div class="portal-option-left">
+              <div class="portal-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+              <div>
+                <h3>Verifier Login</h3>
+                <p>Upload PDFs or verify Certificate IDs</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--slate-400);"></i>
+          </a>
+        </div>
+
+        <div class="auth-footer-links">
+          <span>New Student or Verifier? <a href="./signup.html">Create an Account (Sign Up)</a></span>
+          <span>Looking for system overview? <a href="./index.html">Return to Homepage</a></span>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
